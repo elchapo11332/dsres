@@ -1,0 +1,19 @@
+# fly.toml — Fly.io configuration for the SWORD Rewards Bot.
+# Replace `app` with a unique name when you run `fly launch` (or let it pick one).
+
+app = "sword-rewards-bot"
+primary_region = "iad"
+
+[build]
+
+# This bot has no HTTP server — it's a pure background worker.
+# No [http_service] section means Fly will not try to route web traffic to it.
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"
+
+# Keep at least one machine running 24/7 (no auto-stop).
+[deploy]
+  strategy = "rolling"
